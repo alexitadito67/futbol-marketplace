@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 export default function Estadisticas({ jugadores }) {
   return (
     <div className="main-container" style={{ marginTop: '24px' }}>
@@ -35,9 +37,9 @@ export default function Estadisticas({ jugadores }) {
                     <td><strong>{index + 1}</strong></td>
                     <td>
                       <div className="table-player-cell">
-                        <img src={info.photo} alt={info.name} className="table-avatar" />
+                        <img src={info.photo || '/avatar.svg'} alt={info.name} className="table-avatar" />
                         <div>
-                          <div>{info.name}</div>
+                          <div><Link className="text-button" to={`/jugador/${info.id}`}>{info.name}</Link></div>
                           <small style={{ color: '#64748b', fontWeight: 'normal' }}>{info.nationality}</small>
                         </div>
                       </div>
@@ -49,9 +51,9 @@ export default function Estadisticas({ jugadores }) {
                       </div>
                     </td>
                     <td>{stats.games.position}</td>
-                    <td>{stats.games.appearences ?? 0}</td>
-                    <td><strong>{stats.goals.total ?? 0}</strong></td>
-                    <td>{stats.goals.assists ?? 0}</td>
+                    <td>{stats.games.appearences ?? 'N/D'}</td>
+                    <td><strong>{stats.goals.total ?? 'N/D'}</strong></td>
+                    <td>{stats.goals.assists ?? 'N/D'}</td>
                     <td>
                       <span className="rating-badge">
                         {stats.games.rating ? Number(stats.games.rating).toFixed(2) : 'N/A'}

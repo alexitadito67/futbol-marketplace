@@ -328,3 +328,26 @@
   border-radius: 16px;
   color: #64748b;
 }
+.navbar-brand { text-decoration: none; gap: 3px; }
+.hero-kicker, .eyebrow { font-size: .76rem; font-weight: 800; letter-spacing: .12em; color: #059669; }
+.hero-section .hero-kicker { color: #6ee7b7; margin-bottom: 10px; }
+.search-toolbar { max-width: 1000px; }
+.primary-button { display: inline-block; text-align: center; padding: 10px 16px; margin-top: 16px; border: 0; border-radius: 9px; color: white; background: #047857; text-decoration: none; font: inherit; font-weight: 700; cursor: pointer; }
+.primary-button:hover { background: #065f46; }
+.text-button { color: #047857; font: inherit; font-weight: 700; background: none; border: 0; text-decoration: none; cursor: pointer; }
+.page-panel { max-width: 1000px; margin: 32px auto 48px; padding: 32px; border-radius: 16px; background: white; box-shadow: 0 4px 20px #0f172a0a; }
+.page-panel h1 { margin: 5px 0 12px; font-size: 2rem; }
+.page-panel h2 { font-size: 1.2rem; margin: 22px 0 12px; }
+.page-panel p { color: #475569; }
+.detail-header { display:flex; align-items:center; gap:24px; margin:25px 0; }
+.detail-avatar { width:120px; height:120px; }
+.detail-grid, .about-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; }
+.detail-stat,.about-grid section,.member-card { background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:16px; }
+.detail-stat small { display:block; color:#64748b; }
+.detail-stat strong { display:block; margin-top:5px; }
+.member-card { text-align:center; }
+.member-card img { width:90px; height:90px; object-fit:cover; border-radius:50%; }
+.not-found { text-align:center; padding:55px 24px; }
+.error-number { font-size:5rem; line-height:1; color:#059669; font-weight:900; }
+.footer { text-align:center; color:#64748b; font-size:.85rem; padding:24px; }
+@media (max-width: 700px) { .navbar { position:static; flex-direction:column; gap:10px; padding:12px; } .navbar-links { justify-content:center; flex-wrap:wrap; gap:4px; } .nav-link { padding:6px 9px; font-size:.85rem; } .hero-section { padding:30px 16px 45px; } .hero-section h1 { font-size:1.5rem; } .search-input-wrapper { min-width:100%; } .filter-select { flex:1; min-width:0; } .main-container { padding:0 14px; } .page-panel { margin:20px 14px; padding:20px; } .detail-header { flex-direction:column; align-items:flex-start; } .results-info { gap:10px; } }

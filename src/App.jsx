@@ -1,185 +1,50 @@
-import { useEffect, useState } from 'react';
-import { Routes, Route, NavLink } from 'react-router-dom';
+import { useState } from 'react';
+import { Routes, Route, NavLink, useLocation } from 'react-router-dom';
 import Estadisticas from './pages/Estadisticas';
+import Jugadores from './pages/Jugadores';
+import DetalleJugador from './pages/DetalleJugador';
+import Equipo from './pages/Equipo';
+import NotFound from './pages/NotFound';
+import SearchToolbar from './components/SearchToolbar';
+import useJugadores from './hooks/useJugadores';
 import './App.css';
 
-function App() {
-  const [jugadores, setJugadores] = useState([]);
+const normalizar = valor => String(valor ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+export default function App() {
+  const { jugadores, cargando, error, reintentar } = useJugadores();
   const [busqueda, setBusqueda] = useState('');
   const [posicion, setPosicion] = useState('Todas');
-  const [cargando, setCargando] = useState(true);
-
-  useEffect(() => {
-    const API_KEY = '041f20001625007f70d662ae8908e581';
-    const URL = '/api/players/topscorers?league=2&season=2024';
-
-    fetch(URL, {
-      method: 'GET',
-      headers: {
-        'x-apisports-key': API_KEY,
-      },
-    })
-      .then((response) => response.json())
-      .then((data) => {
-        console.log('Respuesta completa de API-Football:', data);
-        console.log('Lista de jugadores:', data.response);
-
-        if (data.response) {
-          setJugadores(data.response);
-        }
-        setCargando(false);
-      })
-      .catch((error) => {
-        console.error('Error al consumir la API:', error);
-        setCargando(false);
-      });
-  }, []);
-
-  // Filtrado en tiempo real por nombre, equipo, nacionalidad y posición
-  const jugadoresFiltrados = jugadores.filter((item) => {
-    const info = item.player;
-    const stats = item.statistics[0];
-    const texto = busqueda.toLowerCase();
-
-    const coincideTexto =
-      info.name.toLowerCase().includes(texto) ||
-      stats.team.name.toLowerCase().includes(texto) ||
-      info.nationality.toLowerCase().includes(texto);
-
-    const coincidePosicion =
-      posicion === 'Todas' || stats.games.position === posicion;
-
-    return coincideTexto && coincidePosicion;
+  const [cantidad, setCantidad] = useState('6');
+  const { pathname } = useLocation();
+  const mostrarFiltros = pathname === '/' || pathname === '/estadisticas';
+  const posiciones = [...new Set(jugadores.map(x => x.statistics[0].games.position).filter(Boolean))].sort();
+  const jugadoresFiltrados = jugadores.filter(({ player, statistics: [stats] }) => {
+    const texto = normalizar(busqueda.trim());
+    return [player.name, stats.team.name, player.nationality].some(v => normalizar(v).includes(texto)) &&
+      (posicion === 'Todas' || stats.games.position === posicion);
   });
-
-  return (
-    <div>
-      {/* Navbar con NavLink para resaltar la ruta activa */}
-      <nav className="navbar">
-        <div className="navbar-brand">
-          ⚽ Fut<span>Market</span>
-        </div>
-        <div className="navbar-links">
-          <NavLink to="/" end className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
-            Explorar Jugadores
-          </NavLink>
-          <NavLink to="/estadisticas" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
-            Tabla de Estadísticas
-          </NavLink>
-        </div>
-      </nav>
-
-      {/* Hero + Buscador */}
-      <header className="hero-section">
-        <h1>Marketplace & Scouting de Élite</h1>
-        <p>Explora estadísticas oficiales, rendimiento por partido y perfil de los máximos goleadores.</p>
-
-        <div className="search-toolbar">
-          <div className="search-input-wrapper">
-            <span className="search-icon">🔍</span>
-            <input
-              type="text"
-              className="search-input"
-              placeholder="Buscar por jugador, club o país (ej. Haaland, Arsenal, Brazil)..."
-              value={busqueda}
-              onChange={(e) => setBusqueda(e.target.value)}
-            />
-          </div>
-
-          <select
-            className="filter-select"
-            value={posicion}
-            onChange={(e) => setPosicion(e.target.value)}
-          >
-            <option value="Todas">Todas las posiciones</option>
-            <option value="Attacker">Delanteros (Attacker)</option>
-            <option value="Midfielder">Mediocampistas (Midfielder)</option>
-            <option value="Defender">Defensas (Defender)</option>
-          </select>
-        </div>
-      </header>
-
-      {/* Rutas */}
-      <Routes>
-        <Route
-          path="/"
-          element={
-            <main className="main-container">
-              <div className="results-info">
-                <span>
-                  {cargando
-                    ? 'Cargando catálogo de jugadores...'
-                    : `Mostrando ${jugadoresFiltrados.length} de ${jugadores.length} jugadores`}
-                </span>
-                {busqueda && (
-                  <button
-                    onClick={() => { setBusqueda(''); setPosicion('Todas'); }}
-                    style={{ background: 'none', border: 'none', color: '#059669', fontWeight: 'bold', cursor: 'pointer' }}
-                  >
-                    Limpiar filtros ✕
-                  </button>
-                )}
-              </div>
-
-              {!cargando && jugadoresFiltrados.length === 0 ? (
-                <div className="empty-state">
-                  <h3>No encontramos jugadores con "{busqueda}"</h3>
-                  <p>Prueba buscando otro futbolista, equipo o cambia el filtro de posición.</p>
-                </div>
-              ) : (
-                <div className="players-grid">
-                  {jugadoresFiltrados.map((item) => {
-                    const info = item.player;
-                    const stats = item.statistics[0];
-                    return (
-                      <div key={info.id} className="player-card">
-                        <div className="card-banner">
-                          <span className="position-badge">{stats.games.position}</span>
-                          <span className="rating-badge">
-                            ★ {stats.games.rating ? Number(stats.games.rating).toFixed(1) : 'N/A'}
-                          </span>
-                        </div>
-
-                        <div className="avatar-wrapper">
-                          <img src={info.photo} alt={info.name} className="player-avatar" />
-                        </div>
-
-                        <div className="card-body">
-                          <h3 className="player-name">{info.name}</h3>
-                          <div className="player-team">
-                            {stats.team.logo && (
-                              <img src={stats.team.logo} alt={stats.team.name} className="team-logo" />
-                            )}
-                            <span>{stats.team.name} • {info.nationality}</span>
-                          </div>
-
-                          <div className="stats-row">
-                            <div className="stat-box">
-                              <span className="stat-value">{stats.goals.total ?? 0}</span>
-                              <span className="stat-label">Goles</span>
-                            </div>
-                            <div className="stat-box">
-                              <span className="stat-value">{stats.goals.assists ?? 0}</span>
-                              <span className="stat-label">Asist.</span>
-                            </div>
-                            <div className="stat-box">
-                              <span className="stat-value">{stats.games.appearences ?? 0}</span>
-                              <span className="stat-label">Partidos</span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-            </main>
-          }
-        />
-        <Route path="/estadisticas" element={<Estadisticas jugadores={jugadoresFiltrados} />} />
-      </Routes>
-    </div>
-  );
+  const visibles = cantidad === 'Todos' ? jugadoresFiltrados : jugadoresFiltrados.slice(0, Number(cantidad));
+  function limpiar() { setBusqueda(''); setPosicion('Todas'); setCantidad('6'); }
+  function vista(elemento) {
+    if (cargando) return <main className="page-panel" role="status">Cargando catálogo de jugadores...</main>;
+    if (error) return <main className="page-panel" role="alert"><h2>No se pudo cargar el catálogo</h2><p>{error}</p><button className="primary-button" onClick={reintentar}>Reintentar</button></main>;
+    return elemento;
+  }
+  return <div>
+    <nav className="navbar"><NavLink to="/" className="navbar-brand">⚽ Fut<span>Market</span></NavLink><div className="navbar-links">
+      <NavLink to="/" end className="nav-link">Explorar Jugadores</NavLink>
+      <NavLink to="/estadisticas" className="nav-link">Tabla de Estadísticas</NavLink>
+      <NavLink to="/equipo" className="nav-link">¿Quiénes somos?</NavLink>
+    </div></nav>
+    {mostrarFiltros && <header className="hero-section"><p className="hero-kicker">CHAMPIONS LEAGUE · TEMPORADA 2024–2025</p><h1>Marketplace &amp; Scouting de Élite</h1><p>Explora estadísticas, rendimiento por partido y perfiles de los máximos goleadores.</p><SearchToolbar {...{busqueda,setBusqueda,posicion,setPosicion,cantidad,setCantidad,posiciones}} /></header>}
+    <Routes>
+      <Route path="/" element={vista(<Jugadores jugadores={visibles} total={jugadores.length} limpiar={limpiar} hayFiltros={!!busqueda || posicion !== 'Todas' || cantidad !== '6'} />)} />
+      <Route path="/estadisticas" element={vista(<Estadisticas jugadores={visibles} />)} />
+      <Route path="/jugador/:id" element={vista(<DetalleJugador jugadores={jugadores} />)} />
+      <Route path="/equipo" element={<Equipo />} />
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+    <footer className="footer">FutMarket · Proyecto escolar · Fuente: API-Football</footer>
+  </div>;
 }
-
-export default App;

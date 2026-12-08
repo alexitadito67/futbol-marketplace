@@ -1,0 +1,1 @@
+Guarda aquí las fotos autorizadas de los integrantes y agrega sus datos en src/equipo.js.

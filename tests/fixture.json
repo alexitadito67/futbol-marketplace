@@ -1,0 +1,300 @@
+{
+  "response": [
+    {
+      "player": {
+        "id": 9001,
+        "name": "Jugador Alfa",
+        "firstname": "Jugador",
+        "lastname": "Alfa",
+        "nationality": "México",
+        "age": 24,
+        "height": "180 cm",
+        "weight": "75 kg",
+        "photo": "/avatar.svg"
+      },
+      "statistics": [
+        {
+          "team": {
+            "name": "Club Norte"
+          },
+          "league": {
+            "name": "Champions League (simulación)",
+            "season": 2024
+          },
+          "games": {
+            "position": "Attacker",
+            "rating": "8.0",
+            "appearences": 10,
+            "minutes": 800
+          },
+          "goals": {
+            "total": 12,
+            "assists": 0
+          },
+          "shots": {
+            "total": 36
+          }
+        }
+      ]
+    },
+    {
+      "player": {
+        "id": 9002,
+        "name": "Jugador Beta",
+        "firstname": "Jugador",
+        "lastname": "Beta",
+        "nationality": "España",
+        "age": 25,
+        "height": "180 cm",
+        "weight": "75 kg",
+        "photo": "/avatar.svg"
+      },
+      "statistics": [
+        {
+          "team": {
+            "name": "Club Sur"
+          },
+          "league": {
+            "name": "Champions League (simulación)",
+            "season": 2024
+          },
+          "games": {
+            "position": "Attacker",
+            "rating": "7.8",
+            "appearences": 10,
+            "minutes": 800
+          },
+          "goals": {
+            "total": 10,
+            "assists": 1
+          },
+          "shots": {
+            "total": 30
+          }
+        }
+      ]
+    },
+    {
+      "player": {
+        "id": 9003,
+        "name": "Jugador Gamma",
+        "firstname": "Jugador",
+        "lastname": "Gamma",
+        "nationality": "Francia",
+        "age": 26,
+        "height": "180 cm",
+        "weight": "75 kg",
+        "photo": "/avatar.svg"
+      },
+      "statistics": [
+        {
+          "team": {
+            "name": "Club Este"
+          },
+          "league": {
+            "name": "Champions League (simulación)",
+            "season": 2024
+          },
+          "games": {
+            "position": "Midfielder",
+            "rating": "7.6",
+            "appearences": 10,
+            "minutes": 800
+          },
+          "goals": {
+            "total": 8,
+            "assists": 2
+          },
+          "shots": {
+            "total": 24
+          }
+        }
+      ]
+    },
+    {
+      "player": {
+        "id": 9004,
+        "name": "Jugador Delta",
+        "firstname": "Jugador",
+        "lastname": "Delta",
+        "nationality": "Argentina",
+        "age": 27,
+        "height": "180 cm",
+        "weight": "75 kg",
+        "photo": "/avatar.svg"
+      },
+      "statistics": [
+        {
+          "team": {
+            "name": "Club Norte"
+          },
+          "league": {
+            "name": "Champions League (simulación)",
+            "season": 2024
+          },
+          "games": {
+            "position": "Defender",
+            "rating": "7.4",
+            "appearences": 10,
+            "minutes": 800
+          },
+          "goals": {
+            "total": 6,
+            "assists": 3
+          },
+          "shots": {
+            "total": 18
+          }
+        }
+      ]
+    },
+    {
+      "player": {
+        "id": 9005,
+        "name": "Jugador Épsilon",
+        "firstname": "Jugador",
+        "lastname": "Épsilon",
+        "nationality": "Brasil",
+        "age": 24,
+        "height": "180 cm",
+        "weight": "75 kg",
+        "photo": "/avatar.svg"
+      },
+      "statistics": [
+        {
+          "team": {
+            "name": "Club Oeste"
+          },
+          "league": {
+            "name": "Champions League (simulación)",
+            "season": 2024
+          },
+          "games": {
+            "position": "Attacker",
+            "rating": "7.2",
+            "appearences": 10,
+            "minutes": 800
+          },
+          "goals": {
+            "total": 5,
+            "assists": 4
+          },
+          "shots": {
+            "total": 15
+          }
+        }
+      ]
+    },
+    {
+      "player": {
+        "id": 9006,
+        "name": "Jugador Zeta",
+        "firstname": "Jugador",
+        "lastname": "Zeta",
+        "nationality": "Portugal",
+        "age": 25,
+        "height": "180 cm",
+        "weight": "75 kg",
+        "photo": "/avatar.svg"
+      },
+      "statistics": [
+        {
+          "team": {
+            "name": "Club Sur"
+          },
+          "league": {
+            "name": "Champions League (simulación)",
+            "season": 2024
+          },
+          "games": {
+            "position": "Midfielder",
+            "rating": "7.0",
+            "appearences": 10,
+            "minutes": 800
+          },
+          "goals": {
+            "total": 4,
+            "assists": 0
+          },
+          "shots": {
+            "total": 12
+          }
+        }
+      ]
+    },
+    {
+      "player": {
+        "id": 9007,
+        "name": "Jugador Eta",
+        "firstname": "Jugador",
+        "lastname": "Eta",
+        "nationality": "México",
+        "age": 26,
+        "height": "180 cm",
+        "weight": "75 kg",
+        "photo": "/avatar.svg"
+      },
+      "statistics": [
+        {
+          "team": {
+            "name": "Club Este"
+          },
+          "league": {
+            "name": "Champions League (simulación)",
+            "season": 2024
+          },
+          "games": {
+            "position": "Attacker",
+            "rating": "6.8",
+            "appearences": 10,
+            "minutes": 800
+          },
+          "goals": {
+            "total": 3,
+            "assists": 1
+          },
+          "shots": {
+            "total": 9
+          }
+        }
+      ]
+    },
+    {
+      "player": {
+        "id": 9008,
+        "name": "Jugador Theta",
+        "firstname": "Jugador",
+        "lastname": "Theta",
+        "nationality": "España",
+        "age": 27,
+        "height": "180 cm",
+        "weight": "75 kg",
+        "photo": "/avatar.svg"
+      },
+      "statistics": [
+        {
+          "team": {
+            "name": "Club Oeste"
+          },
+          "league": {
+            "name": "Champions League (simulación)",
+            "season": 2024
+          },
+          "games": {
+            "position": "Defender",
+            "rating": "6.6",
+            "appearences": 10,
+            "minutes": 800
+          },
+          "goals": {
+            "total": 2,
+            "assists": 2
+          },
+          "shots": {
+            "total": 6
+          }
+        }
+      ]
+    }
+  ]
+}
