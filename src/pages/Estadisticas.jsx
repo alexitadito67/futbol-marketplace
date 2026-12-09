@@ -1,10 +1,12 @@
+import PlayerPhoto from '../components/PlayerPhoto';
+import PhotoCredit from '../components/PhotoCredit';
 import { Link } from 'react-router-dom';
 
 export default function Estadisticas({ jugadores }) {
   return (
     <div className="main-container" style={{ marginTop: '24px' }}>
       <div className="results-info">
-        <span><strong>Tabla Comparativa de Rendimiento</strong></span>
+        <span><strong>Tabla Comparativa de Futbolistas</strong></span>
         <span>Mostrando {jugadores.length} futbolistas</span>
       </div>
 
@@ -22,10 +24,10 @@ export default function Estadisticas({ jugadores }) {
                 <th>Jugador</th>
                 <th>Equipo</th>
                 <th>Posición</th>
-                <th>Partidos</th>
-                <th>Goles</th>
-                <th>Asistencias</th>
-                <th>Rating</th>
+                <th>Edad</th>
+                <th>Altura</th>
+                <th>Peso</th>
+                <th>Dorsal</th>
               </tr>
             </thead>
             <tbody>
@@ -37,10 +39,10 @@ export default function Estadisticas({ jugadores }) {
                     <td><strong>{index + 1}</strong></td>
                     <td>
                       <div className="table-player-cell">
-                        <img src={info.photo || '/avatar.svg'} alt={info.name} className="table-avatar" />
+                        <PlayerPhoto key={info.id} info={info} className="table-avatar" />
                         <div>
                           <div><Link className="text-button" to={`/jugador/${info.id}`}>{info.name}</Link></div>
-                          <small style={{ color: '#64748b', fontWeight: 'normal' }}>{info.nationality}</small>
+                          <small style={{ color: '#64748b', fontWeight: 'normal' }}>{info.nationality ?? 'N/D'}</small><PhotoCredit info={info} />
                         </div>
                       </div>
                     </td>
@@ -51,12 +53,12 @@ export default function Estadisticas({ jugadores }) {
                       </div>
                     </td>
                     <td>{stats.games.position}</td>
-                    <td>{stats.games.appearences ?? 'N/D'}</td>
-                    <td><strong>{stats.goals.total ?? 'N/D'}</strong></td>
-                    <td>{stats.goals.assists ?? 'N/D'}</td>
+                    <td>{info.age ?? 'N/D'}</td>
+                    <td><strong>{info.height ?? 'N/D'}</strong></td>
+                    <td>{info.weight ?? 'N/D'}</td>
                     <td>
                       <span className="rating-badge">
-                        {stats.games.rating ? Number(stats.games.rating).toFixed(2) : 'N/A'}
+                        {info.number ?? 'N/D'}
                       </span>
                     </td>
                   </tr>

@@ -1,31 +1,25 @@
 # FutMarket — explorador de futbolistas
 
-Aplicación escolar en React y React Router para explorar máximos goleadores de la Champions League, temporada 2024 (2024–2025), con API-Football. No es una plataforma de compraventa ni de apuestas.
+Proyecto escolar de React y React Router. Consulta perfiles internacionales con TheSportsDB (clave pública 123, sin registro). La lista contiene una selección de nombres que se consultan en la API; no se inventan perfiles ni estadísticas. Las fotografías de referencia proceden de Wikimedia Commons, con créditos y licencia enlazados en cada perfil; si no cargan, aparece el avatar local. El plan gratuito es para desarrollo y pruebas; la demo escolar no es un servicio comercial. Límite documentado: 30 consultas por minuto, con caché para reducir solicitudes repetidas.
 
-## Ejecutar localmente
-1. Instala Node.js compatible con Vite (22.12+ o 24 LTS).
-2. Ejecuta `npm ci` desde la carpeta del proyecto.
-3. Copia `.env.example` a `.env.local` y asigna `API_FOOTBALL_KEY` con una clave nueva de API-Football que tenga acceso a la temporada 2024. No uses el prefijo VITE_ ni subas el archivo a GitHub.
-4. Ejecuta `npm run dev`. Abre la URL indicada por Vite.
-5. `npm run build` y `npm run preview` permiten verificar el resultado local.
+## Ejecutar
+1. Node.js 22.12+ o 24 LTS.
+2. `npm ci` (o `npm install`).
+3. `npm run dev` y abrir la URL indicada por Vite.
+4. `npm test` ejecuta pruebas simuladas de la API; `npm run build` compila y `npm run preview` sirve el resultado local.
 
 ## Rutas
 - `/`: catálogo, búsqueda por nombre, club y país; posición y cantidad de resultados.
-- `/estadisticas`: tabla comparativa, mismos filtros.
-- `/jugador/:id`: perfil individual, accesible también al recargar.
-- `/equipo`: objetivo, justificación y tarjetas de integrantes.
+- `/estadisticas`: tabla comparativa de perfiles.
+- `/jugador/:id`: perfil individual.
+- `/equipo`: equipo, objetivo y justificación.
 - `*`: página 404.
-- `/api/topscorers`: función de servidor que consulta API-Football.
+- `/api/topscorers`: función de servidor que consulta TheSportsDB (nombre de ruta conservado por compatibilidad).
 
-## Completar equipo
-En `src/equipo.js` agrega un objeto por integrante: `{ nombre: 'Nombre completo', bio: 'Biografía breve', foto: '/equipo/foto.jpg' }`. Guarda fotografías autorizadas en `public/equipo/`. No publiques datos o imágenes sin permiso. Los nombres y el grupo ya están incorporados; faltan fotografías autorizadas y biografías personales.
+## Vercel
+Subir código actualizado, sin `node_modules`, `dist`, `.env.local` ni claves. Seleccionar Vite, Node 22/24, comando `npm run build`, directorio de salida `dist`. No se requiere ninguna variable de entorno; quitar `API_FOOTBALL_KEY` de Vercel y revocar la clave anterior si sigue activa. `vercel.json` conserva las rutas directas de React Router. Tras el despliegue, visitar `/api/topscorers` y comprobar que devuelve `response` con perfiles reales, y luego verificar las rutas de la app.
 
-## GitHub y Vercel
-El ZIP original tenía como remoto `https://github.com/alexitadito67/futbol-marketplace.git`; verifica que sea el repositorio correcto y que tengas permiso. **Revoca la clave anterior antes de publicar:** estaba en el código original y posiblemente en el historial de Git. No la reutilices. Si el repositorio ya fue publicado, eliminarla del código no elimina las copias históricas. Cada integrante debe realizar commits reales de sus aportaciones.
+## Alcance y pruebas
+El plan gratuito no proporciona las estadísticas de goles, asistencias y rating de la API anterior. Las tarjetas, la tabla y el detalle muestran edad, altura, peso, equipo, posición y dorsal cuando el proveedor los devuelve; los campos ausentes se indican con N/D. Cuando faltan fecha de nacimiento, altura, peso, lugar de nacimiento o nacionalidad, se intenta completar esos datos con Wikidata (API pública, sin clave); cada perfil enlaza a la fuente complementaria cuando se utiliza. No se usa Wikidata para inferir rendimiento o clubes actuales. Las consultas son concurrentes con un límite y tiempo de espera, y los resultados parciales se identifican en pantalla. No se incluyen datos ficticios en producción. Las pruebas automatizadas simulan el servicio externo; la conexión real debe comprobarse en el despliegue. Actualizar el documento técnico previo para reflejar el cambio de proveedor y las nuevas evidencias.
 
-En Vercel, importa el repositorio, selecciona Vite, Node 22/24, `npm run build`, salida `dist`, y agrega `API_FOOTBALL_KEY` como variable de entorno del servidor. Despliega. `vercel.json` conserva las rutas del cliente y excluye `/api/` de la reescritura. Comprueba la API y las rutas directas desde la URL publicada. Si el plan de API-Football no incluye 2024, revisa la cobertura antes de la revisión escolar.
-
-## Evidencias y verificación
-`tests/fixture.json` contiene datos ficticios para pruebas; NO se usa como reemplazo de la API en la aplicación. `npm run test` verifica la función de servidor con fetch simulado. El renderizado de componentes se realizó con React en Node usando el fixture; faltan pruebas interactivas y del despliegue real porque este entorno no permitió instalar las dependencias nativas ni abrir el navegador. Las vistas renderizadas del documento no son capturas de producción.
-
-Documentación: https://react.dev/ · https://reactrouter.com/ · https://www.api-football.com/documentation-v3 · https://vercel.com/docs/frameworks/frontend/vite
+Documentación: https://react.dev/ · https://reactrouter.com/ · https://api.thesportsdb.com/docs/api · https://vercel.com/docs/frameworks/frontend/vite
